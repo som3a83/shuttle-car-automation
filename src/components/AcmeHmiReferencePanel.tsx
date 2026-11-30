@@ -23,8 +23,8 @@ export default function AcmeHmiReferencePanel({ language }: { language: Language
   const [rack, setRack] = useState('0');
   const [slot, setSlot] = useState('1');
   const [expanded, setExpanded] = useState(false);
-  const endpointValid = useMemo(() => /^(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)$/.test(host.trim()) && /^\\d{1,5}$/.test(port) && Number(port) > 0 && Number(port) <= 65535, [host, port]);
-  const config = `host=${host.trim()}\\nport=${port}\\nprotocol=Siemens S7 (ISO on TCP)\\nrack=${rack}\\nslot=${slot}`;
+  const endpointValid = useMemo(() => /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/.test(host.trim()) && /^\d{1,5}$/.test(port) && Number(port) > 0 && Number(port) <= 65535, [host, port]);
+  const config = `host=${host.trim()}\nport=${port}\nprotocol=Siemens S7 (ISO on TCP)\nrack=${rack}\nslot=${slot}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(config);
