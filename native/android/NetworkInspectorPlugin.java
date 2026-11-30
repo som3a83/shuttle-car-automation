@@ -123,7 +123,7 @@ public class NetworkInspectorPlugin extends Plugin {
                             InetAddress target = InetAddress.getByName(ipText);
                             boolean alive = target.isReachable(260);
                             JSArray ports = new JSArray();
-                            int[] candidates = new int[] {80, 443, 502, 1883, 4840, 8080};
+                            int[] candidates = new int[] {80, 102, 443, 502, 1883, 4840, 8080};
                             for (int port : candidates) {
                                 try (Socket socket = new Socket()) {
                                     socket.connect(new InetSocketAddress(target, port), 180); ports.put(port);
