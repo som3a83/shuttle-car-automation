@@ -14,6 +14,7 @@ import SectionsHub from './components/SectionsHub';
 import LiveGatewayPanel from './components/LiveGatewayPanel';
 import BleReadOnlyExplorer from './components/BleReadOnlyExplorer';
 import NetworkDiscovery from './components/NetworkDiscovery';
+import AcmeHmiReferencePanel from './components/AcmeHmiReferencePanel';
 import { CONNECTION_OPTIONS, getConnectionOption } from './industrial/connectionCatalog';
 import SecurityCenter from './components/SecurityCenter';
 import { loadCustomizationAsync, validateCustomization, type CustomizationConfig } from './data/applicationCustomization';
@@ -1557,6 +1558,7 @@ function App({ initialData }: { initialData: AppInitialData }) {
 
       {activeTab === 'connections' && <section className="page-content">
         <PageIntro eyebrow="INDUSTRIAL NETWORK / READ-ONLY GATEWAY" title={language==='ar'?'بوابة الاتصال الصناعي وسجل الواجهات':'Industrial gateway & interface register'} subtitle={language==='ar'?'اختبار بوابة OT واستقبال قراءات موثقة للقراءة فقط، ثم إدارة سجلات واجهات المصنع.':'Connect to an approved OT gateway for verified read-only telemetry, then manage the vendor interface register.'}/>
+        <AcmeHmiReferencePanel language={language}/>
         <NetworkDiscovery language={language}/>
         <BleReadOnlyExplorer language={language}/>
         <LiveGatewayPanel language={language}/>
